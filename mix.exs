@@ -60,7 +60,7 @@ defmodule AshAgentMcp.MixProject do
     else
       [
         {:ash_agent, "~> 0.3"},
-        {:ash_agent_tools, "~> 0.1"}
+        {:ash_agent_tools, github: "bradleygolden/ash_agent_tools", branch: "main"}
       ]
     end
   end
@@ -70,9 +70,12 @@ defmodule AshAgentMcp.MixProject do
       File.exists?(Path.expand("../ash_agent/mix.exs", __DIR__))
   end
 
+  # Run with: HEX_DEPS=true mix precommit
   defp aliases do
     [
       precommit: [
+        "deps.get",
+        "deps.unlock --unused",
         "compile --warnings-as-errors",
         "test --warnings-as-errors",
         "format --check-formatted",

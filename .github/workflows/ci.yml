@@ -7,15 +7,5 @@ on:
     branches: [main]
 
 jobs:
-  # CI is temporarily disabled until ash_agent_tools is published to Hex.
-  # Once published, uncomment the ci job below and remove placeholder.
-  placeholder:
-    name: CI (pending ash_agent_tools release)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Pending dependency release
-        run: |
-          echo "CI is disabled until ash_agent_tools is published to Hex."
-          echo "Once published, update this workflow to use the reusable CI."
-  # ci:
-  #   uses: bradleygolden/ash_agent_stack/.github/workflows/elixir-ci.yml@main
+  ci:
+    uses: bradleygolden/ash_agent_stack/.github/workflows/elixir-ci.yml@main
