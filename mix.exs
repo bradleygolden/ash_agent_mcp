@@ -54,13 +54,12 @@ defmodule AshAgentMcp.MixProject do
   defp sibling_deps do
     if local_dev?() do
       [
-        {:ash_agent, path: "../ash_agent"},
         {:ash_agent_tools, path: "../ash_agent_tools"}
       ]
     else
       [
         {:ash_agent, "~> 0.3"},
-        {:ash_agent_tools, github: "bradleygolden/ash_agent_tools", branch: "main"}
+        {:ash_agent_tools, "~> 0.1"}
       ]
     end
   end
@@ -70,10 +69,10 @@ defmodule AshAgentMcp.MixProject do
       File.exists?(Path.expand("../ash_agent/mix.exs", __DIR__))
   end
 
-  # Run with: HEX_DEPS=true mix precommit
   defp aliases do
     [
       precommit: [
+        &set_hex_deps/1,
         "deps.get",
         "deps.unlock --unused",
         "compile --warnings-as-errors",
@@ -83,9 +82,18 @@ defmodule AshAgentMcp.MixProject do
         "sobelow",
         "deps.audit",
         "dialyzer",
-        "docs --warnings-as-errors"
+        "docs --warnings-as-errors",
+        &unset_hex_deps/1
       ]
     ]
+  end
+
+  defp set_hex_deps(_) do
+    System.put_env("HEX_DEPS", "true")
+  end
+
+  defp unset_hex_deps(_) do
+    System.put_env("HEX_DEPS", "")
   end
 
   defp description do
