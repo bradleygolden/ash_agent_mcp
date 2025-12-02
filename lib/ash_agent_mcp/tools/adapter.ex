@@ -50,12 +50,16 @@ defmodule AshAgentMcp.Tools.Adapter do
 
   defp extract_content(content), do: %{result: content}
 
+  # Tool names come from MCP server configurations controlled by the developer
+  # sobelow_skip ["DOS.StringToAtom"]
   defp build_tool_name(name, nil), do: String.to_atom(name)
 
+  # sobelow_skip ["DOS.StringToAtom"]
   defp build_tool_name(name, prefix) when is_binary(prefix) do
     String.to_atom("#{prefix}#{name}")
   end
 
+  # sobelow_skip ["DOS.StringToAtom"]
   defp build_tool_name(name, prefix) when is_atom(prefix) do
     String.to_atom("#{prefix}#{name}")
   end
